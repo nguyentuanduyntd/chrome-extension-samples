@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome extensions by Duy</title>
+<meta name="description" content="Two Chrome extensions built with Manifest V3: a page translator and a phishing blocker.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#14231d;--soft:#51625a;--line:#d4ddd8;--tint:#edf2ef;--accent:#0f6b4a}
+*{box-sizing:border-box;margin:0}
+body{font:400 1.0625rem/1.6 "Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+header{padding:clamp(48px,9vw,104px) 0 clamp(40px,6vw,72px)}
+h1{font-size:clamp(2.1rem,5.2vw,3.75rem);line-height:1.08;letter-spacing:-.025em;font-weight:700;max-width:22ch;text-wrap:balance}
+header p{margin-top:22px;max-width:58ch;font-size:1.1875rem;color:var(--soft)}
+article{border-top:1px solid var(--line);padding:clamp(40px,6vw,76px) 0}
+h2{font-size:clamp(1.6rem,3.2vw,2.35rem);line-height:1.15;letter-spacing:-.02em;font-weight:700;max-width:24ch;text-wrap:balance}
+.lead{margin:14px 0 32px;max-width:62ch;color:var(--soft)}
+figure img,.compare img{display:block;width:100%;height:auto}
+.shot,.compare{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--tint)}
+figcaption{margin-top:12px;font-size:.9688rem;color:var(--soft);max-width:66ch}
+.compare{position:relative;--x:62%}
+.compare .after{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.compare::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:var(--accent)}
+.slider{display:flex;gap:14px;align-items:center;margin-top:14px;font-size:.9688rem;font-weight:500}
+.slider input{flex:1;height:32px;accent-color:var(--accent);cursor:pointer}
+.slider input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);margin-top:clamp(32px,5vw,56px);align-items:start}
+h3{font-size:1.125rem;font-weight:700;margin-bottom:12px}
+ul{padding-left:1.15em}li+li{margin-top:10px}li::marker{color:var(--accent)}
+.note{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--soft);font-size:.9688rem}
+footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--soft)}footer p{max-width:66ch}
+@media(max-width:760px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Two Chrome extensions I built and use</h1>
+<p>I'm Duy, a developer in Ho Chi Minh City. Both extensions use Manifest V3 and plain JavaScript. I made them for Vietnamese users, so the buttons and messages are in Vietnamese. The screenshots come from the real extensions running on test pages.</p>
+</header>
+<main>
+<article>
+<h2>Translate the text that Chrome's own translator misses</h2>
+<p class="lead">Chat boxes, web apps and pages that block translation often stay in English. This extension translates them into Vietnamese without breaking the layout.</p>
+<figure>
+<div class="compare" id="compare">
+<img src="img/translate-before.png" width="2000" height="1500" alt="A help page and a live chat in English">
+<img class="after" src="img/translate-after.png" width="2000" height="1500" alt="The same help page and chat in Vietnamese, with the same layout">
+</div>
+<label class="slider"><span>English</span><input type="range" min="0" max="100" value="62" id="range" aria-label="Compare the page before and after translation"><span>Vietnamese</span></label>
+<figcaption>Move the slider to compare. The chat sits in a closed Shadow DOM, and the "Before you ship" part is marked <code>translate="no"</code>.</figcaption>
+</figure>
+<div class="pair">
+<figure>
+<div class="shot"><img loading="lazy" src="img/translate-ocr.png" width="2000" height="1500" alt="A yellow banner image with its English text covered by the Vietnamese translation, and a panel showing the recognised text"></div>
+<figcaption>Text inside an image: drag a box around it, and the translation appears on top.</figcaption>
+</figure>
+<div>
+<h3>How it works</h3>
+<ul>
+<li>Translates only what is on or near the screen, and changes the text without touching the page structure.</li>
+<li>Watches for new text, so chat messages are translated when they arrive.</li>
+<li>Reads text in images on the user's computer with Tesseract. The image is never uploaded.</li>
+<li>Remembers a choice for each website: ask, always or never.</li>
+</ul>
+<p class="note">My own version uses Google's free translation service. For a client project I would connect an official translation API.</p>
+</div>
+</div>
+</article>
+<article>
+<h2>Stop a phishing page before it opens</h2>
+<p class="lead">When someone clicks a link to a fake bank or payment site, this extension blocks the page, explains why, and offers the real address.</p>
+<figure>
+<div class="shot"><img loading="lazy" src="img/shield-block.png" width="2000" height="1500" alt="A red warning page that blocks paypal-account-verify.example, lists the reasons and links to paypal.com"></div>
+<figcaption>The blocked address is a made-up example. The page lists each reason: the brand name in the wrong domain, words common in scams, and no encryption.</figcaption>
+</figure>
+<div class="pair">
+<figure>
+<div class="shot"><img loading="lazy" src="img/shield-labels.png" width="1200" height="900" alt="A test inbox where a dangerous link has a red label and a shortened link has a grey label"></div>
+<figcaption>Risky links get a red label before anyone clicks. Shortened links get a grey one.</figcaption>
+</figure>
+<div>
+<h3>How it works</h3>
+<ul>
+<li>Downloads public lists of about 390,000 phishing domains and searches them on the user's computer.</li>
+<li>Spots names that imitate about 70 brands, including swapped letters and typing mistakes.</li>
+<li>Checks how old a domain is, because many scam sites are only a few days old.</li>
+<li>Opens shortened links in the background to show where they lead.</li>
+<li>Scans QR codes on the screen or in an image.</li>
+</ul>
+<p class="note">The scoring rules and the QR reader have automated tests.</p>
+</div>
+</div>
+</article>
+</main>
+<footer><p>Both run in my own Chrome and are not in the Chrome Web Store. I used AI coding tools while building them.</p></footer>
+</div>
+<script>
+const r=document.getElementById('range'),c=document.getElementById('compare');
+r.addEventListener('input',()=>c.style.setProperty('--x',r.value+'%'));
+</script>
+</body>
+</html>
